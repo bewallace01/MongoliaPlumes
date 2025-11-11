@@ -1,0 +1,7 @@
+   .venv/
+   __pycache__/
+   data/
+   labeling_data/
+   *.pt
+   *.ipynb
+   EOF
