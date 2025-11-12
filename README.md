@@ -20,7 +20,15 @@ Ulaabaatar experiences severe wintertime air pollution primarily due to coal com
 - **Time Span:** approximately 4 months (e.g., November 2024 to February 2025) 
 
 ### Python packages: 
-matplotlib.pyplot, glob, rasterio, numpy, pandas, PyTorch, TensorFlow.keras, sklearn, os, itertools, PIL
+```bash
+matplotlib
+rasterio
+numpy
+pandas
+PyTorch
+TensorFlow
+scikit-learn
+```
 
 ### Planned methods/approach:
 1. **Data Preprocessing**
