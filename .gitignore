@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+
+# Model files (too large for git)
+*.pt
+*.pth
+*.h5
+*.ckpt
+
+# Data files
+labeling_data/media/
+labeling_data/label_studio.sqlite3
+*.tar.gz
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+._*
+
+# Logs and outputs
+*.log
+slurm_*.out
+slurm_*.err
+
+# Temporary files
+*.tmp
+*.bak
+
+# Environment files
+.env

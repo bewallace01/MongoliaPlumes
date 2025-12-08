@@ -1,0 +1,70 @@
+<View>
+  
+  <!-- Labeling Guidelines -->
+  <Header value="PLUME DETECTION LABELING GUIDE"/>
+  
+  <HyperText name="guidelines" value="
+&lt;div style=&quot;font-size: 12px; padding: 10px; background: #f5f5f5; border-radius: 5px;&quot;&gt;
+&lt;strong&gt;POSITIVE EXAMPLES (Has Plume):&lt;/strong&gt;&lt;br/&gt;
+• Visible smoke column rising from ground source&lt;br/&gt;
+• Gray/black/brown plume with defined edges&lt;br/&gt;
+• Dispersing smoke that clearly originates from a point&lt;br/&gt;
+• Thin wisps if clearly from burning (not clouds)&lt;br/&gt;
+• Multiple plumes in single image (mark all)&lt;br/&gt;&lt;br/&gt;
+
+&lt;strong&gt;NEGATIVE EXAMPLES (No Plume):&lt;/strong&gt;&lt;br/&gt;
+• Clouds (white, puffy, no clear ground source)&lt;br/&gt;
+• Shadows (dark areas on ground/water)&lt;br/&gt;
+• Water patterns (waves, currents, foam)&lt;br/&gt;
+• Haze (uniform atmospheric haze)&lt;br/&gt;
+• Clear images (no visible smoke)&lt;br/&gt;&lt;br/&gt;
+
+&lt;strong&gt;SEGMENTATION:&lt;/strong&gt; Start polygon at smoke SOURCE; Follow visible smoke boundaries; Include ALL connected smoke; Exclude ground features; Be generous with boundaries.&lt;br/&gt;&lt;br/&gt;
+
+&lt;strong&gt;CONFIDENCE:&lt;/strong&gt; 5=Absolutely certain; 4=Very confident; 3=Moderately confident; 2=Uncertain; 1=Very uncertain.
+&lt;/div&gt;
+  "/>
+
+  <Image name="image" value="$image" zoom="true"/>
+
+  
+
+  <!-- Classification Task -->
+
+  <Choices name="has_plume" toName="image">
+
+    <Choice value="Has Plume" selected="false"/>
+
+    <Choice value="No Plume" selected="false"/>
+
+  </Choices>
+
+  
+
+  <!-- Confidence Score -->
+
+  <Rating name="confidence" toName="image" maxRating="5" icon="star" size="medium"/>
+
+  
+
+  <!-- Segmentation Task (for images with plumes) -->
+
+  <PolygonLabels name="plume_boundary" toName="image"
+                 strokeWidth="3" pointSize="small"
+                 opacity="0.6">
+
+    <Label value="Plume" background="rgba(255, 0, 0, 0.5)"/>
+
+  </PolygonLabels>
+
+  
+
+  <!-- Notes -->
+
+  <TextArea name="notes" toName="image" 
+
+            placeholder="Add notes about difficult decisions"
+
+            rows="3"/>
+
+</View>
